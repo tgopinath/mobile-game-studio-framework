@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Inventory",
+    "rootNamespace": "Studio.Inventory",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Economy"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

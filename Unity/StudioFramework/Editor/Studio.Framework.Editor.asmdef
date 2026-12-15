@@ -1,0 +1,22 @@
+{
+    "name": "Studio.Framework.Editor",
+    "rootNamespace": "Studio.Editor",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Input",
+        "Studio.Framework.Audio",
+        "Studio.Framework.UI",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

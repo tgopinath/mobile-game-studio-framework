@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.PlayerProfile",
+    "rootNamespace": "Studio.PlayerProfile",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.SaveSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

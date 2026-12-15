@@ -1,0 +1,31 @@
+name: release
+
+# Tag vX.Y.Z on main to publish a framework release. Games pin that tag in their manifest:
+#   "com.baniantreee.studio.framework": "https://github.com/tgopinath/mobile-game-studio-framework.git?path=/Unity/StudioFramework#vX.Y.Z"
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node Automation/validate.mjs
+      - name: Tag must match package.json
+        run: |
+          PKG=$(node -p "require('./Unity/StudioFramework/package.json').version")
+          if [ "v$PKG" != "$GITHUB_REF_NAME" ]; then echo "::error::Tag $GITHUB_REF_NAME does not match package.json $PKG"; exit 1; fi
+      - name: Create GitHub release from the changelog entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '$0 ~ "^## \\[" v "\\]" {p=1; next} /^## \[/ {p=0} p' Unity/StudioFramework/CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md

@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Subscriptions",
+    "rootNamespace": "Studio.Subscriptions",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Purchases"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

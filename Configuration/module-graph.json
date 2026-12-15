@@ -1,0 +1,224 @@
+{
+  "$comment": "Source of truth for runtime package boundaries. Automation/validate.mjs fails CI if any .asmdef references a module not listed in its 'allowed' set, or if the graph has a cycle. Change this file deliberately, in its own commit, with an ADR when a boundary moves. Runtime modules may also reference first-party Unity package assemblies listed in their 'external' set; each must map to a package in 'externalPackages' that package.json declares.",
+  "package": "com.baniantreee.studio.framework",
+  "assemblyPrefix": "Studio.Framework",
+  "modules": {
+    "Core": {
+      "phase": 1,
+      "allowed": [],
+      "external": [],
+      "summary": "Lifecycle, service registry, versioning, logging, results. Depends on nothing."
+    },
+    "Platform": {
+      "phase": 2,
+      "allowed": [
+        "Core"
+      ],
+      "external": [],
+      "summary": "Device, OS, permissions, safe areas, haptics, deep links."
+    },
+    "Input": {
+      "phase": 2,
+      "allowed": [
+        "Core"
+      ],
+      "external": [],
+      "summary": "InputProfile, action router, toggle/hold, dead zones, sensitivity, conflict groups, remapping, gestures, persisted player settings. No device code."
+    },
+    "InputDevices": {
+      "phase": 2,
+      "allowed": [
+        "Core",
+        "Input"
+      ],
+      "external": [
+        "Unity.InputSystem"
+      ],
+      "summary": "Bridges Unity Input System devices (keyboard, gamepad, touch, mouse) and touch gestures into the Input action router."
+    },
+    "Accessibility": {
+      "phase": 3,
+      "allowed": [
+        "Core"
+      ],
+      "external": [],
+      "summary": "Accessibility preferences with OS defaults, announcements, caption bus, flash guard, colour-vision simulation. Uses Unity's built-in accessibility module."
+    },
+    "Handedness": {
+      "phase": 3,
+      "allowed": [
+        "Core",
+        "Input"
+      ],
+      "external": [],
+      "summary": "Right/left/two-hand/custom control layouts: profiles, mirroring, validation, persistence."
+    },
+    "VoiceControl": {
+      "phase": 3,
+      "allowed": [
+        "Core",
+        "Input",
+        "Accessibility"
+      ],
+      "external": [],
+      "summary": "Speech provider adapters, command registry, language packs, parser, context resolver, safety rules, dispatcher into the input router, feedback, history."
+    },
+    "UI": {
+      "phase": 2,
+      "allowed": [
+        "Core",
+        "Input",
+        "Accessibility",
+        "Handedness",
+        "VoiceControl"
+      ],
+      "external": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+      ],
+      "summary": "Screen stack, back navigation, focus, theme and high-contrast/colour-vision variants, text scaling, screen-reader bridge, captions, on-screen controls and handedness layouts, voice indicator, shared accessibility settings screen (UGUI)."
+    },
+    "Audio": {
+      "phase": 2,
+      "allowed": [
+        "Core",
+        "Accessibility"
+      ],
+      "external": [],
+      "summary": "Mixer channels, mono, captions for sound events."
+    },
+    "Animation": {
+      "phase": 3,
+      "allowed": [
+        "Core",
+        "Accessibility"
+      ],
+      "external": [
+        "UnityEngine.UI"
+      ],
+      "summary": "Tweens that honour reduced motion and the flash guard."
+    },
+    "Gameplay": {
+      "phase": 4,
+      "allowed": [
+        "Core",
+        "Input"
+      ],
+      "external": [],
+      "summary": "Game state machine, pause, game speed, difficulty hooks."
+    },
+    "SaveSystem": {
+      "phase": 2,
+      "allowed": [
+        "Core",
+        "Platform"
+      ],
+      "external": [],
+      "summary": "Versioned local saves with migration; cloud sync behind an interface."
+    },
+    "PlayerProfile": {
+      "phase": 5,
+      "allowed": [
+        "Core",
+        "SaveSystem"
+      ],
+      "external": [],
+      "summary": "Identity, avatar, XP, levels, stats. Client view of server-owned data."
+    },
+    "Economy": {
+      "phase": 7,
+      "allowed": [
+        "Core",
+        "PlayerProfile"
+      ],
+      "external": [],
+      "summary": "Currencies as server-validated ledgers. Client never authoritative."
+    },
+    "Inventory": {
+      "phase": 5,
+      "allowed": [
+        "Core",
+        "Economy"
+      ],
+      "external": [],
+      "summary": "Items, cosmetics, equip slots."
+    },
+    "Multiplayer": {
+      "phase": 6,
+      "allowed": [
+        "Core",
+        "PlayerProfile"
+      ],
+      "external": [],
+      "summary": "Provider-independent rooms, matchmaking, reconnection."
+    },
+    "Friends": {
+      "phase": 5,
+      "allowed": [
+        "Core",
+        "PlayerProfile"
+      ],
+      "external": [],
+      "summary": "Friend list, requests, codes, blocking, reporting."
+    },
+    "Invitations": {
+      "phase": 6,
+      "allowed": [
+        "Core",
+        "Friends",
+        "Multiplayer"
+      ],
+      "external": [],
+      "summary": "Invite links, room codes, deep-link join."
+    },
+    "Rewards": {
+      "phase": 7,
+      "allowed": [
+        "Core",
+        "Economy"
+      ],
+      "external": [],
+      "summary": "Daily rewards, missions, achievements; server-granted."
+    },
+    "Ads": {
+      "phase": 7,
+      "allowed": [
+        "Core",
+        "Rewards"
+      ],
+      "external": [],
+      "summary": "Rewarded/interstitial adapters, consent, frequency caps."
+    },
+    "Purchases": {
+      "phase": 7,
+      "allowed": [
+        "Core",
+        "Economy"
+      ],
+      "external": [],
+      "summary": "IAP adapter; entitlements granted only after server receipt validation."
+    },
+    "Subscriptions": {
+      "phase": 7,
+      "allowed": [
+        "Core",
+        "Purchases"
+      ],
+      "external": [],
+      "summary": "Subscription status, renewal, expiry, restore."
+    },
+    "Analytics": {
+      "phase": 9,
+      "allowed": [
+        "Core"
+      ],
+      "external": [],
+      "summary": "Event schema, consent-gated sinks, voice and accessibility metrics."
+    }
+  },
+  "externalPackages": {
+    "Unity.InputSystem": "com.unity.inputsystem",
+    "UnityEngine.UI": "com.unity.ugui",
+    "Unity.TextMeshPro": "com.unity.ugui"
+  }
+}

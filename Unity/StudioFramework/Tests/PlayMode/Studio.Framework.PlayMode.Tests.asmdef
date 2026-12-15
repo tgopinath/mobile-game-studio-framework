@@ -1,0 +1,30 @@
+{
+    "name": "Studio.Framework.PlayMode.Tests",
+    "rootNamespace": "Studio.Tests.PlayMode",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Platform",
+        "Studio.Framework.Input",
+        "Studio.Framework.UI",
+        "Studio.Framework.Accessibility",
+        "Studio.Framework.Handedness",
+        "Studio.Framework.VoiceControl",
+        "Studio.Framework.Audio",
+        "Studio.Framework.SaveSystem",
+        "UnityEngine.UI",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

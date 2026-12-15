@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Friends",
+    "rootNamespace": "Studio.Friends",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.PlayerProfile"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

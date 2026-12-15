@@ -1,0 +1,57 @@
+name: unity-tests
+
+# Runs the framework's EditMode tests in Unity/DemoProject with GameCI.
+# Needs repository secrets UNITY_LICENSE (or UNITY_SERIAL for Pro), UNITY_EMAIL and UNITY_PASSWORD.
+# Until they are set, the job reports "skipped" instead of failing, so the repo is not red by default.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  licence-check:
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] || [ -n "$UNITY_SERIAL" ]; then echo "available=true" >> "$GITHUB_OUTPUT"; else echo "available=false" >> "$GITHUB_OUTPUT"; echo "::notice::Unity licence secrets not configured; skipping Unity tests."; fi
+
+  editmode:
+    needs: licence-check
+    if: needs.licence-check.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Unity/DemoProject/Library
+          key: Library-${{ hashFiles('Unity/DemoProject/Packages/packages-lock.json', 'Unity/StudioFramework/**/*.asmdef') }}
+          restore-keys: Library-
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: Unity/DemoProject
+          unityVersion: 6000.6.12f1
+          testMode: all
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          checkName: Unity test results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editmode-results
+          path: artifacts

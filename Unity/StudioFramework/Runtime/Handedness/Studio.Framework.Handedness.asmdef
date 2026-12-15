@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Handedness",
+    "rootNamespace": "Studio.Handedness",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Input"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

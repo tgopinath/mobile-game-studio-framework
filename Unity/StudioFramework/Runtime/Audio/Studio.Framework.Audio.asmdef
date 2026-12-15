@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Audio",
+    "rootNamespace": "Studio.Audio",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Accessibility"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

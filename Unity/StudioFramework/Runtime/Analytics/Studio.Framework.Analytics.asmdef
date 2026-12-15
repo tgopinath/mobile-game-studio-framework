@@ -1,0 +1,16 @@
+{
+    "name": "Studio.Framework.Analytics",
+    "rootNamespace": "Studio.Analytics",
+    "references": [
+        "Studio.Framework.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

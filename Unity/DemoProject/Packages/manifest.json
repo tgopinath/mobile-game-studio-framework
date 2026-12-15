@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "com.baniantreee.studio.framework": "file:../../StudioFramework",
+    "com.unity.test-framework": "1.8.0"
+  },
+  "testables": [
+    "com.baniantreee.studio.framework"
+  ]
+}

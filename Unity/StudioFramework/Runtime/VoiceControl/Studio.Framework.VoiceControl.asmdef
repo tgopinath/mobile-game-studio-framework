@@ -1,0 +1,18 @@
+{
+    "name": "Studio.Framework.VoiceControl",
+    "rootNamespace": "Studio.VoiceControl",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Input",
+        "Studio.Framework.Accessibility"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

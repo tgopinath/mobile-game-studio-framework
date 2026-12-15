@@ -1,0 +1,18 @@
+{
+    "name": "Studio.Framework.Invitations",
+    "rootNamespace": "Studio.Invitations",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Friends",
+        "Studio.Framework.Multiplayer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

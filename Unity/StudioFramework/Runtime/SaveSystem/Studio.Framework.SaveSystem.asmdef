@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.SaveSystem",
+    "rootNamespace": "Studio.SaveSystem",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Platform"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

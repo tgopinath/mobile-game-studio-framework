@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Purchases",
+    "rootNamespace": "Studio.Purchases",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Economy"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

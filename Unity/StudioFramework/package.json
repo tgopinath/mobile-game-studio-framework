@@ -1,0 +1,17 @@
+{
+  "name": "com.baniantreee.studio.framework",
+  "version": "0.3.0",
+  "displayName": "Studio Framework",
+  "description": "Shared runtime foundation for the studio's mobile games: lifecycle, platform services, input, saves, audio, UI, and (later) voice control, handedness and accessibility. Pre-1.0: APIs may change between minor versions.",
+  "unity": "6000.3",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Studio"
+  },
+  "dependencies": {
+    "com.unity.inputsystem": "1.11.2",
+    "com.unity.modules.accessibility": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.ugui": "2.0.0"
+  }
+}

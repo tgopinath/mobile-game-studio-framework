@@ -1,0 +1,18 @@
+{
+    "name": "Studio.Framework.InputDevices",
+    "rootNamespace": "Studio.InputDevices",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Input",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

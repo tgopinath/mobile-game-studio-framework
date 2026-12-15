@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Framework.Rewards",
+    "rootNamespace": "Studio.Rewards",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Economy"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

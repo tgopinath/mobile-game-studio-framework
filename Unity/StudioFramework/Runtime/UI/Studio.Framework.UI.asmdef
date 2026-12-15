@@ -1,0 +1,22 @@
+{
+    "name": "Studio.Framework.UI",
+    "rootNamespace": "Studio.UI",
+    "references": [
+        "Studio.Framework.Core",
+        "Studio.Framework.Input",
+        "Studio.Framework.Accessibility",
+        "Studio.Framework.Handedness",
+        "Studio.Framework.VoiceControl",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
